@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo: Clock, Stopwatch and Timer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span class="logo" aria-hidden="true"></span>Tempo</h1>
+  <div class="settings" role="group" aria-label="Settings">
+    <button id="themeBtn">Light theme</button>
+    <button id="soundBtn" aria-pressed="true">Sound on</button>
+    <button id="fullBtn">Fullscreen</button>
+  </div>
+</header>
+<nav role="tablist" aria-label="Tools">
+  <button role="tab" data-tab="clock" aria-controls="clock">Clock</button>
+  <button role="tab" data-tab="stopwatch" aria-controls="stopwatch">Stopwatch</button>
+  <button role="tab" data-tab="timer" aria-controls="timer">Timer</button>
+</nav>
+<main>
+  <section id="clock" class="card" role="tabpanel" aria-label="Clock">
+    <p class="time" id="clockTime">--:--:--</p>
+    <p class="muted" id="clockDate"></p>
+    <div class="controls"><button id="formatBtn">Use 24-hour time</button></div>
+  </section>
+
+  <section id="stopwatch" class="card" role="tabpanel" aria-label="Stopwatch" hidden>
+    <p class="time" id="swTime" role="timer">00:00:00.00</p>
+    <div class="controls">
+      <button id="swStart" class="primary">Start</button>
+      <button id="swPause" class="warn">Pause</button>
+      <button id="swLap">Lap</button>
+      <button id="swReset" class="danger">Reset</button>
+    </div>
+    <dl class="stats">
+      <div><dt>Fastest</dt><dd id="fastest">–</dd></div>
+      <div><dt>Slowest</dt><dd id="slowest">–</dd></div>
+      <div><dt>Average</dt><dd id="average">–</dd></div>
+    </dl>
+    <h2>Lap history, latest first</h2>
+    <p class="muted" id="lapEmpty">No laps yet. Start the stopwatch, then press Lap.</p>
+    <div class="scroll">
+      <table id="lapTable" hidden>
+        <thead><tr><th>Lap</th><th>Lap time</th><th>Total</th></tr></thead>
+        <tbody id="lapBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="timer" class="card" role="tabpanel" aria-label="Countdown timer" hidden>
+    <p class="time" id="cdTime" role="timer">00:00:00</p>
+    <p id="cdMessage" role="alert"></p>
+    <div class="inputs">
+      <label>Hours<input id="hours" type="number" min="0" max="99" placeholder="0" inputmode="numeric"></label>
+      <label>Minutes<input id="minutes" type="number" min="0" max="59" placeholder="0" inputmode="numeric"></label>
+      <label>Seconds<input id="seconds" type="number" min="0" max="59" placeholder="0" inputmode="numeric"></label>
+    </div>
+    <div class="controls">
+      <button id="cdStart" class="primary">Start</button>
+      <button id="cdPause" class="warn">Pause</button>
+      <button id="cdReset">Reset</button>
+      <button id="cdClear" class="danger">Clear</button>
+      <button id="cdDismiss" class="danger" hidden>Dismiss alert</button>
+    </div>
+  </section>
+</main>
+<footer>Tempo runs entirely in your browser. Keys: C clock, Space and L stopwatch, Enter and P timer, R reset.</footer>
+<script src="script.js"></script>
+</body>
+</html>
