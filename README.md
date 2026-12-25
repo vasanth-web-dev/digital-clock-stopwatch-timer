@@ -58,4 +58,4 @@ Current Chrome, Edge, Firefox and Safari. Limits:
 Timer presets, lap export, offline install.
 
 ## License
-MIT License. Copyright (c) 2026 [Your Name]. Add a `LICENSE` file with the full MIT text before publishing.
+MIT License. Copyright (c) 2026 Vasanthakumar S.
